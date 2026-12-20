@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "SchoolProfile": {
+      "title": "SchoolProfile",
+      "description": "School metadata and principal profile for an academic workspace.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "motto": { "type": "string", "maxLength": 200 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "principalName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "principalQualification": { "type": "string", "maxLength": 120 },
+        "principalEmail": { "type": "string", "maxLength": 120 },
+        "principalPhone": { "type": "string", "maxLength": 40 },
+        "principalMessage": { "type": "string", "maxLength": 1200 },
+        "campusAddress": { "type": "string", "maxLength": 240 },
+        "sessionStart": { "type": "string", "maxLength": 20, "pattern": "^[0-9\\-]+$" },
+        "sessionEnd": { "type": "string", "maxLength": 20, "pattern": "^[0-9\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolName", "academicYear", "principalName", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student record including father name, roll number, and class.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "fatherName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rollNumber": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "section": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "admissionDate": { "type": "string", "maxLength": 20, "pattern": "^[0-9\\-]+$" },
+        "status": { "type": "string", "enum": ["active", "inactive", "graduated"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "fatherName", "rollNumber", "className", "section", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "DailyTest": {
+      "title": "DailyTest",
+      "description": "Individual daily classroom test score linked to a student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "fatherName": { "type": "string", "maxLength": 100 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20, "pattern": "^[0-9\\-]+$" },
+        "topic": { "type": "string", "maxLength": 140 },
+        "obtainedMarks": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "className", "subject", "date", "obtainedMarks", "totalMarks", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AnnualExam": {
+      "title": "AnnualExam",
+      "description": "Annual/term examination record (Midterm, Final, Practical, Assignment).",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "term": { "type": "string", "enum": ["Midterm", "Final", "Practical", "Assignment"] },
+        "obtainedMarks": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "className", "academicYear", "subject", "term", "obtainedMarks", "totalMarks", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Faculty teacher profile and assigned responsibilities.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "assignedClass": { "type": "string", "maxLength": 60 },
+        "qualification": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "joiningDate": { "type": "string", "maxLength": 20, "pattern": "^[0-9\\-]+$" },
+        "status": { "type": "string", "enum": ["active", "on_leave", "inactive"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "employeeId", "subject", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "TeacherAttendance": {
+      "title": "TeacherAttendance",
+      "description": "Daily attendance mark for a faculty member.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20, "pattern": "^[0-9\\-]+$" },
+        "status": { "type": "string", "enum": ["present", "absent", "late", "leave"] },
+        "note": { "type": "string", "maxLength": 240 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "teacherName", "date", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "StudentAttendance": {
+      "title": "StudentAttendance",
+      "description": "Daily attendance mark for an enrolled student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20, "pattern": "^[0-9\\-]+$" },
+        "status": { "type": "string", "enum": ["present", "absent", "late", "leave"] },
+        "note": { "type": "string", "maxLength": 240 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "className", "date", "status", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/SchoolProfile" },
+      "description": "Root school profile owned by the authenticated administrator (schoolId == ownerId)."
+    },
+    "/schools/{schoolId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Enrolled students under a school workspace."
+    },
+    "/schools/{schoolId}/dailyTests/{testId}": {
+      "schema": { "$ref": "#/entities/DailyTest" },
+      "description": "Daily classroom test scores for students."
+    },
+    "/schools/{schoolId}/annualExams/{examId}": {
+      "schema": { "$ref": "#/entities/AnnualExam" },
+      "description": "Annual term examination scores for students."
+    },
+    "/schools/{schoolId}/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Faculty teachers under a school workspace."
+    },
+    "/schools/{schoolId}/teacherAttendance/{recordId}": {
+      "schema": { "$ref": "#/entities/TeacherAttendance" },
+      "description": "Daily attendance records for teachers."
+    },
+    "/schools/{schoolId}/studentAttendance/{recordId}": {
+      "schema": { "$ref": "#/entities/StudentAttendance" },
+      "description": "Daily attendance records for students."
+    }
+  }
+}
